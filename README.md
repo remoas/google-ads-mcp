@@ -14,66 +14,27 @@ Inspired by [Austin's thread](https://x.com/helloitsaustin/status/20365535816257
 
 All mutations (adding negatives, changing budgets) require explicit approval.
 
-## Quick start
+## Install (one command)
 
-### 1. Prerequisites
+```bash
+curl -fsSL https://raw.githubusercontent.com/anthropics/google-ads-mcp/main/install.sh | bash
+```
 
-You need:
-- A Google Ads account
-- A [Google Ads developer token](https://developers.google.com/google-ads/api/docs/get-started/dev-token) (apply through your MCC account)
-- OAuth2 credentials from [Google Cloud Console](https://console.cloud.google.com/apis/credentials) (create a "Desktop app" OAuth client)
+This installs the MCP server, adds it to Claude Code, and sets up all 5 skills automatically.
+
+Then authenticate with your Google Ads credentials:
+
+```bash
+cd ~/.google-ads-mcp/repo && npm run auth
+```
+
+You'll need:
+- A [Google Ads developer token](https://developers.google.com/google-ads/api/docs/get-started/dev-token) (from your MCC account)
+- [OAuth2 credentials](https://console.cloud.google.com/apis/credentials) (create a "Desktop app" client)
+- Your Google Ads customer ID (10 digits, no dashes)
 - Node.js 18+
 
-### 2. Install
-
-```bash
-git clone https://github.com/anthropics/google-ads-mcp.git
-cd google-ads-mcp
-npm install
-```
-
-### 3. Authenticate
-
-```bash
-npm run auth
-```
-
-This walks you through entering your credentials and runs the OAuth2 flow. Your config is saved to `~/.google-ads-mcp/config.json` (permissions set to 600).
-
-### 4. Add to Claude Code
-
-Add the MCP server to your Claude Code config (`~/.claude/settings.json` or project `.claude/settings.json`):
-
-```json
-{
-  "mcpServers": {
-    "google-ads": {
-      "command": "node",
-      "args": ["/path/to/google-ads-mcp/src/index.js"]
-    }
-  }
-}
-```
-
-### 5. Install the skills
-
-Copy the skills to your Claude Code skills directory:
-
-```bash
-cp -r skills/* ~/.claude/skills/
-```
-
-Or symlink them:
-
-```bash
-ln -s "$(pwd)/skills/mine-search-terms" ~/.claude/skills/mine-search-terms
-ln -s "$(pwd)/skills/search-term-methodology" ~/.claude/skills/search-term-methodology
-ln -s "$(pwd)/skills/add-negatives" ~/.claude/skills/add-negatives
-ln -s "$(pwd)/skills/budget-optimizer" ~/.claude/skills/budget-optimizer
-ln -s "$(pwd)/skills/campaign-overview" ~/.claude/skills/campaign-overview
-```
-
-### 6. Use it
+### Use it
 
 ```
 > How are my campaigns doing?

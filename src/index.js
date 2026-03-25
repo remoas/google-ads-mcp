@@ -375,7 +375,7 @@ server.tool(
       for (const op of operations) {
         if (op.ad_group_id) {
           // Ad group level negative
-          const result = await cust.adGroupCriterion.create([
+          const result = await cust.adGroupCriteria.create([
             {
               ad_group: `customers/${cust.credentials.customer_id}/adGroups/${op.ad_group_id}`,
               negative: true,
@@ -394,7 +394,7 @@ server.tool(
           });
         } else {
           // Campaign level negative
-          const result = await cust.campaignCriterion.create([
+          const result = await cust.campaignCriteria.create([
             {
               campaign: `customers/${cust.credentials.customer_id}/campaigns/${op.campaign_id}`,
               negative: true,
@@ -623,7 +623,7 @@ server.tool(
         : "unknown";
       const newBudgetMicros = Math.round(new_daily_budget * 1_000_000);
 
-      await cust.campaignBudget.update([
+      await cust.campaignBudgets.update([
         {
           resource_name: budgetResourceName,
           amount_micros: newBudgetMicros,
