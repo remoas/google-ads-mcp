@@ -4,7 +4,7 @@ set -e
 # Google Ads MCP for Claude Code — One-line installer
 # Usage: curl -fsSL https://raw.githubusercontent.com/anthropics/google-ads-mcp/main/install.sh | bash
 
-REPO_URL="https://github.com/anthropics/google-ads-mcp.git"
+REPO_URL="https://github.com/remoas/google-ads-mcp.git"
 INSTALL_DIR="$HOME/.google-ads-mcp"
 SKILLS_DIR="$HOME/.claude/skills"
 SETTINGS_FILE="$HOME/.claude/settings.json"

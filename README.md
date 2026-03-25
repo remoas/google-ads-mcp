@@ -17,7 +17,7 @@ All mutations (adding negatives, changing budgets) require explicit approval.
 ## Install (one command)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/anthropics/google-ads-mcp/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/remoas/google-ads-mcp/main/install.sh | bash
 ```
 
 This installs the MCP server, adds it to Claude Code, and sets up all 5 skills automatically.
